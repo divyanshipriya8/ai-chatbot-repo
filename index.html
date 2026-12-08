@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI - Chatbot</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
+body{background:#FFFBEB}
+.top{text-align:center;padding:30px 16px;background:linear-gradient(135deg,#F59E0B,#EA580C);color:#fff;border-radius:0 0 30px 30px}
+.box{max-width:600px;margin:auto;padding:16px}
+.card{background:#fff;border-radius:16px;padding:22px;margin-bottom:16px;box-shadow:0 3px 12px rgba(0,0,0,.06)}
+.chat{height:280px;overflow-y:auto;border:1px solid #eee;border-radius:12px;padding:12px;margin-bottom:10px;background:#FFFBEB}
+.msg{padding:10px 12px;border-radius:14px;margin-bottom:8px;max-width:85%;font-size:14px}
+.user{background:#2563EB;color:#fff;margin-left:auto;text-align:right}
+.bot{background:#fff;border:1px solid #eee}
+input{width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;margin-bottom:10px}
+.btn{background:#EA580C;color:#fff;border:none;padding:13px;border-radius:20px;font-weight:bold;width:100%;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="top"><h1>💬 AI - Chatbot</h1><p>NLP + ML = AI</p></div>
+<div class="box"><div class="card">
+<div class="chat" id="chatBox"><div class="msg bot">Hi! I am AI Bot 🤖<br>Ask me: hi, your name, project, infosys, bye</div></div>
+<input id="chatInput" placeholder="Type here - Eg: hi" onkeypress="if(event.key==='Enter')sendChat()">
+<button class="btn" onclick="sendChat()">Send ➡️</button>
+</div>
+<div class="card"><p style="text-align:center;"><b>How AI Works:</b> Input -> NLP Understands -> ML Decides -> AI Replies</p></div>
+</div>
+<script>
+function sendChat(){
+let inp=document.getElementById('chatInput');let t=inp.value.toLowerCase();if(!t)return;
+let box=document.getElementById('chatBox');
+box.innerHTML+='<div class="msg user">'+inp.value+'</div>';
+let reply='I am still learning! Try: hi, project, infosys, bye';
+if(t.includes('hi')||t.includes('hello')) reply='Hello! 👋 How are you? How can I help you today?';
+else if(t.includes('name')) reply='My name is AI Bot, made by Divyanshi Priya! ✨';
+else if(t.includes('project')) reply='Divyanshi has 15+ projects - DSA, OS, DBMS, CN, OOP, Java, C, NLP, ML, AI! 🔥';
+else if(t.includes('infosys')) reply='Best of luck for Infosys Exam on 13 Dec! You will crack it! 💪';
+else if(t.includes('bye')) reply='Bye Bye! Take care! 👋';
+else if(t.includes('how are')) reply='I am great! Learning NLP and ML everyday! 😊';
+setTimeout(()=>{box.innerHTML+='<div class="msg bot">'+reply+'</div>';box.scrollTop=box.scrollHeight;},400);
+inp.value='';box.scrollTop=box.scrollHeight;
+}
+</script>
+</body>
+</html>
